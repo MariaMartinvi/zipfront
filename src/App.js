@@ -2091,11 +2091,6 @@ const tryDeleteFiles = async (operationId) => {
                   </div>
                 )}
 
-                {/* Estadísticas gratis nuevas (días intensos, récords, equilibrio…), de momento solo en castellano */}
-                {operationId && user && chatData && (i18n.language || 'es').startsWith('es') && (
-                  <div data-ri="momentos"><Suspense fallback={null}><AnalisisExtra chatData={chatData} /></Suspense></div>
-                )}
-
                 {/* Análisis psicológico de Azure */}
                 {operationId && user && (
                   <div className="chat-analysis-section" data-ri="psicologico">
@@ -2335,6 +2330,12 @@ const tryDeleteFiles = async (operationId) => {
                       </div>
                     ) : null}
                   </div>
+                )}
+
+                {/* Estadísticas gratis nuevas (días intensos, récords, equilibrio…), de momento solo en castellano.
+                    Van después del análisis IA: delante, el bloque de pago entraba en pantalla a menos gente */}
+                {operationId && user && chatData && (i18n.language || 'es').startsWith('es') && (
+                  <div data-ri="momentos"><Suspense fallback={null}><AnalisisExtra chatData={chatData} /></Suspense></div>
                 )}
 
                 {/* JUEGOS - Tercera parte (tras el análisis IA) */}

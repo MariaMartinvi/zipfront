@@ -1263,3 +1263,47 @@ y la edición en el navegador del cliente (IndexedDB, `src/libro/store.js`), as�
   En el impreso, además, el pedido no sale hasta que vuelva; por eso el aviso a Maria del paso 2.
 - Para crear el PDF, el contenido del libro sigue pasando por el servidor y por el servicio de PDF, en memoria y sin guardarse.
 - El pago del libro es el producto principal y hay Black Friday hasta el lunes 30: hace falta una compra real de prueba antes de darlo por bueno.
+
+## Plan: que se vea antes y mejor que hay que pagar (Maria, 30-11-2026) — PENDIENTE DE OK
+
+**Por qué.** Packs IA por cada 100 sesiones: 1,5 (1-15 nov) → 1,3 (16-22) → 0,6 (23-29), con las visitas estables
+(Analytics: 69 → 77 → 70 sesiones/día). Clarity: igual o más gente ve el aviso de pago, pero lo pulsa la mitad (13 % → 7 %).
+Coincide con el rediseño de resultados del 16-17 nov. Maria: «se ve menos que hay que pagar, o más tarde».
+
+**Qué cambió con el rediseño (orden actual de la página)**
+resumen → aviso pequeño de IA → perfiles → *momentos* (nuevo y gratis: días intensos, récords, equilibrio…) →
+🔒 análisis IA (pago) → libro y cuadro → gráficos → comparativa.
+Antes del 17 el candado iba justo después de los perfiles. `ResultadosTema.css` quitó fondos, bordes y sombras de las
+secciones (`[data-ri] … background:none; border:0`) y la página es más «revista», así que el bloque de pago destaca menos.
+
+**Suposiciones**
+- No se mide el clic del aviso antes del 16 (los eventos empiezan ese día): se compara con las ventas por visita.
+- No se vuelve a la frase «La IA ya ha leído» ni a la barra fija de Desbloquear (quitada el 2-nov a propósito).
+
+### TODOs
+1. [ ] Capturas en móvil del antes (commit `2cdeae6`, 16-nov) y del ahora con el mismo chat de prueba: dónde sale el pago
+       y cuánto hay que bajar para verlo → verificar: dos capturas y los píxeles hasta el candado en cada versión.
+2. [x] Subir el candado del análisis IA justo después de los perfiles; «momentos» pasa detrás (30-11) →
+       verificado: `ordenResultados.test.js` (falló antes, pasa ahora), 251 tests y build en verde. SIN captura: los
+       resultados piden sesión iniciada y en local no la hay. Comprobar en producción: `paywall_en_pantalla` / `paywall_visto`
+       debe volver hacia el 96 % (estaba en 83 %).
+3. [ ] El bloque de pago con el estilo nuevo pero inconfundible: tarjeta con fondo, precio grande y botón degradado de
+       pagar, igual que el botón principal → verificar: captura en móvil y en ordenador.
+4. [ ] El aviso pequeño de arriba con botón de verdad «Desbloquear · precio» en vez de texto → verificar: captura y
+       que el clic sigue enviando `paywall_click`.
+5. [ ] Medir una semana: `paywall_click` / `paywall_visto` en Clarity y packs por 100 sesiones (Stripe y Analytics) →
+       verificar: tabla en la Review comparada con 23-29 nov.
+
+**Riesgo:** con pocas ventas por semana (3-16), una semana puede salir alta o baja por casualidad.
+
+### Resultado del análisis (paso 1, 30-11-2026) — Analytics, usuarios por evento
+| Periodo | Llegan a resultados sin pagar (`paywall_visto`) | Les entra el bloque de pago en pantalla | Pulsan (sobre los que lo ven) | Inician pago | Compran (Stripe) |
+|---|---|---|---|---|---|
+| 1-15 nov (15 días) | 333 | 320 (96 %) | 44 (14 %) | 28 | 16 |
+| 16-22 nov | 188 | 175 (93 %) | 27 (15 %) | 15 | 7 |
+| 23-29 nov | 142 | 118 (83 %) | 16 (14 %) | 9 | 3 |
+
+- Confirmado «sale más tarde»: el bloque de pago entra en pantalla al 83 % (antes 96 %). La bajada es de la semana del 23, no del 16.
+- No confirmado «se ve peor»: quien lo ve lo pulsa igual que antes (14 %). El paso 3 (rehacer el bloque) pierde prioridad.
+- Además: menos chats subidos esa semana (145 usuarios frente a 186) y menos pagos terminados en Stripe (3 de 9; pocos casos).
+- Las capturas del antes/ahora no se hicieron: el dato de Analytics responde a la pregunta.
