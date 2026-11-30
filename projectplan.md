@@ -1042,8 +1042,9 @@ Los cambios ya están hechos en local, **sin subir** (AnalisisExtra.css, Compara
 - [x] Títulos y cifras: Instrument Serif → Inter en negrita (ya se carga; la landing del libro no se toca), tamaños algo menores porque Inter es más ancha
 - [x] Textos grises más oscuros (#656b73 → #4b5259)
 - [x] Textos pequeños más grandes (.82–.88rem → .95rem; 12–13px → 14px)
-- [ ] Verificar en local con capturas (ordenador y móvil): resumen, perfiles, récords, comparativa, psicológico, gráficos
-- [ ] Enseñar las capturas a Maria y subir solo con su OK
+- [ ] Verificar con capturas (ordenador y móvil): resumen, perfiles, récords, comparativa, psicológico, gráficos —
+      NO hecho: los resultados piden sesión y en local no la hay. Maria lo mira en producción.
+- [x] Subido el 30-11-2026 con el OK de Maria, sin capturas previas (251 tests y build en verde; solo cambia CSS)
 
 ## Plan: estadísticas por país para notas de prensa (Maria, 27-11-2026) — OK de Maria, hecho en local, SIN SUBIR
 
