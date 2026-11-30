@@ -32,7 +32,6 @@ import TopProfilesViewer from './components/TopProfilesViewer';
 import AnalysisViewer from './components/AnalysisViewer';
 import DemoExample from './components/DemoExample';
 import { libroStore } from './libro/store';
-import BarraBlackFriday from './libro/BarraBlackFriday';
 import UploadDone from './UploadDone';
 import BlogFrame from './BlogFrame';
 import { getAiPackPricing } from './utils/pricing';
@@ -1995,7 +1994,6 @@ const tryDeleteFiles = async (operationId) => {
 
   return (
     <div className="App">
-      <BarraBlackFriday />
       <Header user={user} />
       
       <main className="App-main">
@@ -2050,7 +2048,7 @@ const tryDeleteFiles = async (operationId) => {
                 )}
 
                 {/* ANÁLISIS ESTADÍSTICO - Primera parte */}
-                {operationId && user && chatData && <Suspense fallback={null}><ResultadosIndice onSubirOtro={pedirOtroChat} /></Suspense>}
+                {operationId && user && chatData && <Suspense fallback={null}><ResultadosIndice /></Suspense>}
                 {operationId && user && (
                   <div className="analysis-container" ref={analysisRef} data-ri="resumen">
                     {!chatData && <h2 className="analysis-special-title">{t('app.analysis.statistical')}</h2>}

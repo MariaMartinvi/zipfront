@@ -1308,3 +1308,8 @@ secciones (`[data-ri] … background:none; border:0`) y la página es más «rev
 - No confirmado «se ve peor»: quien lo ve lo pulsa igual que antes (14 %). El paso 3 (rehacer el bloque) pierde prioridad.
 - Además: menos chats subidos esa semana (145 usuarios frente a 186) y menos pagos terminados en Stripe (3 de 9; pocos casos).
 - Las capturas del antes/ahora no se hicieron: el dato de Analytics responde a la pregunta.
+
+### 30-11-2026 (tarde) — fuera lo de arriba que aparta del pago (decisión de Maria)
+- [x] «＋ Subir otro chat» fuera del menú fijo de secciones (entró el 23-nov, la semana en que el bloque de pago bajó del 93 % al 83 %
+      en pantalla). Sigue al final de la página. Sospecha, no medido en Clarity. → test en `ResultadosIndice.test.js`.
+- [x] Barra de Black Friday quitada (caducaba esa noche). El código BLACK26 sigue en Stripe: desactivarlo allí si no se quiere ya.

@@ -11,18 +11,9 @@ async function pintar(props) {
   return document.querySelector('nav.ri');
 }
 
-test('el menú de secciones lleva «Subir otro chat» al final y lo abre al pulsarlo', async () => {
-  const onSubirOtro = jest.fn();
-  const nav = await pintar({ onSubirOtro });
-  const botones = [...nav.querySelectorAll('button')];
-  expect(botones.map((b) => b.textContent)).toEqual(['results_nav.resumen', 'results_nav.perfiles', '＋ Subir otro chat']);
-  await act(async () => { botones[2].click(); });
-  expect(onSubirOtro).toHaveBeenCalledTimes(1);
-});
-
-test('sin la función, no sale el botón', async () => {
-  const nav = await pintar({});
-  expect(nav.textContent).not.toContain('Subir otro chat');
+test('el menú de secciones solo lleva secciones: «Subir otro chat» no está arriba (apartaba del bloque de pago)', async () => {
+  const nav = await pintar({ onSubirOtro: jest.fn() });
+  expect([...nav.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['results_nav.resumen', 'results_nav.perfiles']);
 });
 
 test('«Comparativa» sale al final del menú solo si la sección tiene contenido', async () => {

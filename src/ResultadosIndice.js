@@ -7,7 +7,7 @@ export const SECCIONES = ['resumen', 'perfiles', 'psicologico', 'momentos', 'lib
 // La comparativa siempre deja su caja, pero vacía hasta que hay chats suficientes: solo cuenta si tiene algo dentro
 const esta = (s) => { const el = document.querySelector(`[data-ri="${s}"]`); return el && (s !== 'comparativa' || el.firstElementChild); };
 
-export default function ResultadosIndice({ onSubirOtro }) {
+export default function ResultadosIndice() {
   const { t } = useTranslation();
   const [presentes, setPresentes] = useState([]);
   const [activa, setActiva] = useState('resumen');
@@ -37,9 +37,6 @@ export default function ResultadosIndice({ onSubirOtro }) {
           {t(`results_nav.${s}`)}
         </button>
       ))}
-      {onSubirOtro && (
-        <button type="button" className="ri-btn ri-otro" onClick={onSubirOtro}>＋ {t('app.upload.done_another')}</button>
-      )}
     </nav>
   );
 }
