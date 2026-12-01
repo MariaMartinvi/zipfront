@@ -289,7 +289,7 @@ nav.desktop-nav a.nav-link.sign-up:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3rem;
   margin-bottom: 2rem;
   align-items: flex-start;
@@ -446,7 +446,7 @@ nav.desktop-nav a.nav-link.sign-up:hover {
 /* Responsivo footer (idéntico al de la web principal) */
 @media (max-width: 1200px) {
   .footer-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
   }
 

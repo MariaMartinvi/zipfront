@@ -34,7 +34,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); /* minmax(0,1fr) para que las columnas se reduzcan */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* minmax(0,1fr) para que las columnas se reduzcan */
   gap: 3rem;
   margin-bottom: 2rem;
   align-items: flex-start;
@@ -239,7 +239,7 @@
 /* Responsive Adjustments */
 @media (max-width: 1200px) {
   .footer-grid {
-    grid-template-columns: repeat(3, 1fr); /* 3 columnas en pantallas medianas */
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en pantallas medianas */
     gap: 1.5rem;
   }
   

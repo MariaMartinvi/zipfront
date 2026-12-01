@@ -79,6 +79,20 @@ const Footer = () => {
               </a>
             </div>
           </div>
+          <div className="footer-section">
+            <h3>{esCastellano ? 'Otros proyectos Comartinvi' : 'Other Comartinvi projects'}</h3>
+            <div className="footer-links">
+              <a href="https://cuadrosconalma.com/" className="footer-link" target="_blank" rel="noopener">
+                <span>Cuadros con Alma · {esCastellano ? 'Cuadros cristianos' : 'Christian wall art'}</span>
+              </a>
+              <a href="https://www.regaloparabebes.com/" className="footer-link" target="_blank" rel="noopener">
+                <span>Regalo para Bebés · {esCastellano ? 'Láminas de nacimiento' : 'Birth posters'}</span>
+              </a>
+              <a href="https://caricaturea.com/" className="footer-link" target="_blank" rel="noopener">
+                <span>Caricaturea · {esCastellano ? 'Caricaturas personalizadas' : 'Custom caricatures'}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
       

@@ -129,6 +129,14 @@ const ogImage = image ? (image.startsWith('http') ? image : `${site}${image}`) :
               </a>
             </div>
           </div>
+          <div class="footer-section">
+            <h3>{lang === 'es' ? 'Otros proyectos Comartinvi' : 'Other Comartinvi projects'}</h3>
+            <div class="footer-links">
+              <a href="https://cuadrosconalma.com/" class="footer-link" target="_blank" rel="noopener">Cuadros con Alma · {lang === 'es' ? 'Cuadros cristianos' : 'Christian wall art'}</a>
+              <a href="https://www.regaloparabebes.com/" class="footer-link" target="_blank" rel="noopener">Regalo para Bebés · {lang === 'es' ? 'Láminas de nacimiento' : 'Birth posters'}</a>
+              <a href="https://caricaturea.com/" class="footer-link" target="_blank" rel="noopener">Caricaturea · {lang === 'es' ? 'Caricaturas personalizadas' : 'Custom caricatures'}</a>
+            </div>
+          </div>
         </div>
         <div class="footer-bottom">
           <p>&copy; {new Date().getFullYear()} ChatSalsa - {lang === 'es' ? 'Todos los derechos reservados' : 'All rights reserved'}</p>
