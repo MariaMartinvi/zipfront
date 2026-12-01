@@ -53,7 +53,6 @@ const PoliticaCookies = lazy(() => import('./Paginasextra/PoliticaCookies'));
 const LibroPage = lazy(() => import('./libro/LibroPage'));
 const LibroLanding = lazy(() => import('./libro/LibroLanding'));
 const LibroPedido = lazy(() => import('./libro/LibroPedido'));
-const LibroCard = lazy(() => import('./libro/LibroCard'));
 const CuadroLanding = lazy(() => import('./cuadro/CuadroLanding'));
 const CuadroCrear = lazy(() => import('./cuadro/CuadroCrear'));
 const CuadroCard = lazy(() => import('./cuadro/CuadroCard'));
@@ -2352,7 +2351,7 @@ const tryDeleteFiles = async (operationId) => {
                 {/* Tras el análisis psicológico y antes de los gráficos (a mitad de página, no pegada al pie):
                     como opción, convertir este chat en un libro (solo en castellano) */}
                 {operationId && user && chatData && (i18n.language || 'es').startsWith('es') && (
-                  <div data-ri="libro"><Suspense fallback={<div style={{ minHeight: 252 }} />}><LibroCard /></Suspense>{(i18n.language || 'es').startsWith('es') && <Suspense fallback={null}><CuadroCard /></Suspense>}</div>
+                  <div data-ri="libro"><Suspense fallback={null}><CuadroCard /></Suspense></div>
                 )}
 
                 {/* ANÁLISIS ESTADÍSTICO - Cuarta parte (al final) */}

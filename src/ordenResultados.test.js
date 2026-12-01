@@ -14,6 +14,15 @@ test('en la página, el análisis IA va tras los perfiles y antes de «momentos�
   expect(pos('libro')).toBeGreaterThan(pos('momentos'));
 });
 
+test('en resultados solo se anuncia el cuadro, no la tarjeta del libro', () => {
+  expect(app).not.toContain('<LibroCard');
+  expect(app).toContain('<CuadroCard');
+});
+
+test('el índice de secciones ya no tiene «Libro»', () => {
+  expect(SECCIONES).not.toContain('libro');
+});
+
 test('el índice de secciones sigue el mismo orden', () => {
   expect(SECCIONES.indexOf('psicologico')).toBe(SECCIONES.indexOf('perfiles') + 1);
   expect(SECCIONES.indexOf('momentos')).toBe(SECCIONES.indexOf('psicologico') + 1);

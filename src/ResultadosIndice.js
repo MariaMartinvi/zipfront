@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './ResumenWrapped.css';
 
-export const SECCIONES = ['resumen', 'perfiles', 'psicologico', 'momentos', 'libro', 'graficos', 'comparativa'];
+export const SECCIONES = ['resumen', 'perfiles', 'psicologico', 'momentos', 'graficos', 'comparativa'];
 // La comparativa siempre deja su caja, pero vacía hasta que hay chats suficientes: solo cuenta si tiene algo dentro
 const esta = (s) => { const el = document.querySelector(`[data-ri="${s}"]`); return el && (s !== 'comparativa' || el.firstElementChild); };
 
