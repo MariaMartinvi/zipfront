@@ -2112,217 +2112,44 @@ const tryDeleteFiles = async (operationId) => {
                       />
                       </Suspense>
                     ) : chatData && userCredits && !userCredits.canUse ? (
-                      // Mostrar preview bloqueado SOLO cuando hay datos pero el usuario NO tiene créditos
-                      <div className="ai-analysis-locked" ref={aiLockedRef}>
-                        <div className="locked-preview">
-                          <h3>{t('hero.ai_preview.title')}</h3>
-                          
-                          {/* SECCIÓN 1: Análisis de personalidades */}
-                          <div className="preview-section" title={t('hero.ai_preview.tooltips.personality')}>
-                            <h4>{t('hero.ai_preview.personalities_section')}</h4>
-                            <div className="personalities-preview">
-                              {(() => {
-                                // Extraer usuarios REALES del chat usando el mapeo de nombres
-                                let usuarios = [];
-                                
-                                // Método 1: Usar el mapeo de nombres reales si está disponible
-                                if (window.lastNameMapping && Object.keys(window.lastNameMapping).length > 0) {
-                                  // Obtener los nombres reales originales del chat
-                                  usuarios = Object.keys(window.lastNameMapping);
-                                  console.log('📋 Usuarios reales del chat:', usuarios);
-                                } 
-                                // Método 2: Fallback - usar datos del análisis estadístico 
-                                else if (chatData?.estadisticas?.mensajes_por_usuario) {
-                                  usuarios = Object.keys(chatData.estadisticas.mensajes_por_usuario);
-                                  console.log('📊 Usuarios del análisis estadístico:', usuarios);
-                                }
-                                // Método 3: Último fallback - usar datos del análisis top
-                                else if (window.lastAnalysisTopData?.usuarios) {
-                                  usuarios = window.lastAnalysisTopData.usuarios;
-                                  console.log('🔝 Usuarios del análisis top:', usuarios);
-                                }
-                                // Fallback de emergencia - NO debería ocurrir nunca
-                                else {
-                                  usuarios = t('fallback.emergency_users', { returnObjects: true });
-                                  console.warn(t('fallback.emergency_warning'));
-                                }
-                                
-                                // 🛡️ VERIFICACIÓN DE SEGURIDAD: Asegurar que usuarios es un array
-                                if (!Array.isArray(usuarios)) {
-                                  console.error('❌ usuarios no es un array:', usuarios);
-                                  
-                                  // 🌍 FALLBACK HARDCODED MULTIIDIOMA
-                                  const hardcodedFallbacks = {
-                                    'es': ['Usuario 1', 'Usuario 2', 'Usuario 3'],
-                                    'en': ['User 1', 'User 2', 'User 3'], 
-                                    'fr': ['Utilisateur 1', 'Utilisateur 2', 'Utilisateur 3'],
-                                    'de': ['Benutzer 1', 'Benutzer 2', 'Benutzer 3'],
-                                    'it': ['Utente 1', 'Utente 2', 'Utente 3'],
-                                    'pt': ['Usuário 1', 'Usuário 2', 'Usuário 3'],
-                                    'ca': ['Usuari 1', 'Usuari 2', 'Usuari 3'],
-                                    'eu': ['Erabiltzaile 1', 'Erabiltzaile 2', 'Erabiltzaile 3']
-                                  };
-                                  
-                                  // Detectar idioma actual y usar fallback apropiado
-                                  const currentLang = i18n.language?.split('-')[0] || 'es'; // 'en-US' → 'en'
-                                  usuarios = hardcodedFallbacks[currentLang] || hardcodedFallbacks['es'];
-                                  
-                                  console.log(`🌍 Usando fallback hardcoded para idioma: ${currentLang}`, usuarios);
-                                }
-                                
-                                return usuarios.slice(0, 4).map((usuario, index) => {
-                                  // Colores de avatares como en el resultado real
-                                  const avatarColors = ['green-avatar', 'orange-avatar', 'purple-avatar', 'blue-avatar'];
-                                  const avatarColor = avatarColors[index % avatarColors.length];
-                                  const initial = usuario.charAt(0).toUpperCase();
-                                  
-                                  return (
-                                    <div key={index} className="psychology-item">
-                                      <div className={`avatar ${avatarColor}`}>
-                                        {initial}
-                                      </div>
-                                      <div className="psychology-content">
-                                        <h4><strong>{usuario}</strong></h4>
-                                        
-                                        <div className="content-sections">
-                                          <p><strong>- {t('hero.ai_preview.main_trait')}</strong></p>
-                                          <div className="blurred-content">
-                                            <p>El análisis de personalidad revela un perfil comunicativo complejo y multifacético. Los patrones de interacción social muestran tendencias consistentes hacia ciertos comportamientos que definen su estilo único de participación en conversaciones grupales. La frecuencia y el tono de sus mensajes indican características particulares de su personalidad que se manifiestan de manera recurrente a lo largo de las conversaciones analizadas. Estos elementos configuran un perfil distintivo que permite identificar su rol natural dentro de la dinámica del grupo.</p>
-                                          </div>
-                                          
-                                          <p><strong>{t('hero.ai_preview.strength')}</strong></p>
-                                          <div className="blurred-content">
-                                            <p>Las fortalezas identificadas destacan por su impacto positivo en la dinámica grupal. Su capacidad para contribuir constructivamente a las conversaciones se evidencia en múltiples aspectos de su comportamiento comunicativo. La consistencia en sus patrones de interacción demuestra habilidades naturales que benefician el ambiente conversacional y facilitan el flujo de comunicación entre los participantes del grupo.</p>
-                                          </div>
-                                          
-                                          <p><strong>{t('hero.ai_preview.improvement_area')}</strong></p>
-                                          <div className="blurred-content">
-                                            <p>Las áreas de desarrollo identificadas representan oportunidades de crecimiento personal que podrían optimizar aún más su efectividad comunicativa. Estos aspectos, aunque no representan deficiencias, constituyen ámbitos donde pequeños ajustes podrían generar mejoras significativas en la calidad de sus interacciones sociales y en su capacidad para influir positivamente en la dinámica del grupo.</p>
-                                          </div>
-                                        </div>
-                                        
-                                        <div className="psychology-tags">
-                                          <span className={`tag ${avatarColor.replace('-avatar', '')} blurred-tag`}>
-                                            ████████ ████████
-                                          </span>
-                                          <span className={`tag ${avatarColor.replace('-avatar', '')} blurred-tag`}>
-                                            █████████ ███████████
-                                          </span>
-                                        </div>
-                                      </div>
-                                      
-                                      {/* Botón de desbloqueo individual para cada persona */}
-                                      <div className="individual-unlock-section">
-                                        <button 
-                                          className="unlock-ai-button-small"
-                                          onClick={startAIAnalysis}
-                                          disabled={isLoading}
-                                        >
-                                          🔓 {t('hero.ai_preview.view_analysis_of', { name: usuario, ...getAiPackPricing() })}
-                                        </button>
-                                      </div>
-                                    </div>
-                                  );
-                                });
-                              })()}
-                            </div>
-                            <div className="unlock-section">
-                              <button 
-                                className="unlock-ai-button"
-                                onClick={startAIAnalysis}
-                                disabled={isLoading}
-                              >
-                                {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                              </button>
-                              <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
-                            </div>
-                          </div>
-
-                          {/* SECCIÓN 2: Señales de Alerta */}
-                          <div className="preview-section" title={t('hero.ai_preview.tooltips.alerts')}>
-                            <h4>{t('hero.ai_preview.alerts_section')}</h4>
-                            <div className="preview-item">
-                              <div className="blurred-content">
-                                <p>El análisis de señales de alerta revela la presencia de ciertos patrones comunicativos que requieren atención especial dentro de la dinámica grupal. Estos indicadores, identificados a través del análisis sistemático de los intercambios conversacionales, sugieren áreas donde la comunicación podría estar experimentando tensiones o desequilibrios que afectan la armonía del grupo. La frecuencia y el contexto de aparición de estos patrones permiten evaluar su impacto potencial en las relaciones interpersonales y en la calidad general de las interacciones. Es importante considerar que estas observaciones se basan en el análisis objetivo de los datos comunicativos y proporcionan una base sólida para implementar mejoras constructivas en la dinámica grupal.</p>
-                              </div>
-                            </div>
-                            <div className="unlock-section">
-                              <button 
-                                className="unlock-ai-button"
-                                onClick={startAIAnalysis}
-                                disabled={isLoading}
-                              >
-                                {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                              </button>
-                              <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
-                            </div>
-                          </div>
-
-                          {/* SECCIÓN 3: Evaluación de la relación */}
-                          <div className="preview-section" title={t('hero.ai_preview.tooltips.evaluation')}>
-                            <h4>{t('hero.ai_preview.evaluation_section')}</h4>
-                            <div className="preview-item">
-                              <div className="blurred-content">
-                                <p><strong>Puntuación general de la relación:</strong> La evaluación cuantitativa de la dinámica grupal se basa en múltiples factores que incluyen la frecuencia de interacciones positivas, el equilibrio en la participación, la presencia de conflictos y la capacidad de resolución colaborativa. El algoritmo de análisis considera variables como el tono emocional predominante, la reciprocidad en las conversaciones y la distribución del liderazgo conversacional.</p>
-                                <p><strong>Justificación detallada:</strong> Los criterios de evaluación se fundamentan en indicadores objetos extraídos del análisis lingüístico y de patrones comportamentales. La metodología empleada examina tanto elementos cuantitativos como cualitativos de la comunicación, proporcionando una visión integral del estado relacional del grupo. Factores como la empatía demostrada, la gestión de desacuerdos y la capacidad de apoyo mutuo contribuyen significativamente a la puntuación final.</p>
-                                <p><strong>Dinámica predominante identificada:</strong> El análisis revela el tipo de interacción que caracteriza mayormente las conversaciones del grupo, ya sea cooperativa, competitiva, de apoyo mutuo o con tendencias a la discordia. Esta clasificación se determina mediante el examen de patrones recurrentes en el estilo de comunicación y la respuesta emocional de los participantes ante diferentes situaciones conversacionales.</p>
-                              </div>
-                            </div>
-                            <div className="unlock-section">
-                              <button 
-                                className="unlock-ai-button"
-                                onClick={startAIAnalysis}
-                                disabled={isLoading}
-                              >
-                                {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                              </button>
-                              <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
-                            </div>
-                          </div>
-
-                          {/* SECCIÓN 4: Recomendaciones */}
-                          <div className="preview-section" title={t('hero.ai_preview.tooltips.recommendations')}>
-                            <h4>{t('hero.ai_preview.recommendations_section')}</h4>
-                            <div className="preview-item">
-                              <div className="blurred-content">
-                                <p><strong>Estrategias para optimizar la comunicación grupal:</strong> Las recomendaciones se enfocan en implementar técnicas específicas que mejoren la calidad de las interacciones y fortalezcan los vínculos entre los participantes. Estas sugerencias se basan en el análisis detallado de las áreas de oportunidad identificadas y están diseñadas para ser prácticas y aplicables en el contexto específico del grupo.</p>
-                                <p><strong>Acciones concretas para fortalecer la cohesión:</strong> Se proponen intervenciones estratégicas que fomenten un ambiente más armonioso y productivo, incluyendo técnicas de comunicación asertiva, gestión constructiva de conflictos y desarrollo de empatía grupal. Cada recomendación viene acompañada de fundamentos teóricos y ejemplos prácticos de implementación que facilitan su adopción por parte de los miembros del grupo.</p>
-                              </div>
-                            </div>
-                          <div className="unlock-section">
-                            <button 
-                              className="unlock-ai-button"
-                              onClick={startAIAnalysis}
-                              disabled={isLoading}
-                            >
-                                {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                            </button>
-                              <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
-                            </div>
-                          </div>
-
-                          {/* SECCIÓN 5: De qué habláis y momentos memorables (solo castellano, como el prompt) */}
-                          {(i18n.language || 'es').startsWith('es') && (
-                            <div className="preview-section">
-                              <h4>🗂️ De qué habláis y vuestros momentos memorables</h4>
-                              <div className="preview-item">
-                                <div className="blurred-content">
-                                  <p><strong>Los temas que más os ocupan:</strong> los cuatro o cinco asuntos que vuelven una y otra vez a la conversación, de más a menos, y quién suele sacar cada uno.</p>
-                                  <p><strong>Vuestros momentos memorables:</strong> los momentos importantes de toda vuestra historia, sacados de los días en que más hablasteis, con su fecha: celebraciones, noticias, planes y conversaciones que marcaron algo.</p>
+                      // Vista previa bloqueada, corta (Maria, 11-12-2026): una línea borrosa por apartado y un solo botón
+                      <div className="iab" ref={aiLockedRef}>
+                        <h3 className="iab-titulo">{t('hero.ai_preview.title')}</h3>
+                        <div className="iab-personas">
+                          {(() => {
+                            // Nombres reales del chat: el mapeo de la anonimización o, si no, los de las estadísticas
+                            let usuarios = [];
+                            if (window.lastNameMapping && Object.keys(window.lastNameMapping).length > 0) usuarios = Object.keys(window.lastNameMapping);
+                            else if (chatData?.estadisticas?.mensajes_por_usuario) usuarios = Object.keys(chatData.estadisticas.mensajes_por_usuario);
+                            else if (window.lastAnalysisTopData?.usuarios) usuarios = window.lastAnalysisTopData.usuarios;
+                            if (!Array.isArray(usuarios)) usuarios = [];
+                            const colores = ['green-avatar', 'orange-avatar', 'purple-avatar', 'blue-avatar'];
+                            return usuarios.slice(0, 4).map((usuario, index) => (
+                              <div key={index} className="iab-persona">
+                                <div className={`avatar ${colores[index % colores.length]}`}>{String(usuario).charAt(0).toUpperCase()}</div>
+                                <div className="iab-persona-txt">
+                                  <b>{usuario}</b>
+                                  <p><span>{t('hero.ai_preview.main_trait')}</span> <i className="iab-borroso" aria-hidden="true">perfil comunicativo complejo</i></p>
+                                  <p><span>{t('hero.ai_preview.strength')}</span> <i className="iab-borroso" aria-hidden="true">aporta calma al grupo</i></p>
+                                  <p><span>{t('hero.ai_preview.improvement_area')}</span> <i className="iab-borroso" aria-hidden="true">le cuesta pedir ayuda</i></p>
                                 </div>
                               </div>
-                              <div className="unlock-section">
-                                <button
-                                  className="unlock-ai-button"
-                                  onClick={startAIAnalysis}
-                                  disabled={isLoading}
-                                >
-                                  {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                                </button>
-                                <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
-                              </div>
-                            </div>
+                            ));
+                          })()}
+                        </div>
+                        <ul className="iab-lista">
+                          <li><b>{t('hero.ai_preview.alerts_section')}</b><i className="iab-borroso" aria-hidden="true">patrones que requieren atención en vuestra forma de hablar</i></li>
+                          <li><b>{t('hero.ai_preview.evaluation_section')}</b><i className="iab-borroso" aria-hidden="true">nota sobre diez y por qué merece esa puntuación</i></li>
+                          <li><b>{t('hero.ai_preview.recommendations_section')}</b><i className="iab-borroso" aria-hidden="true">consejos concretos para mejorar la comunicación</i></li>
+                          {(i18n.language || 'es').startsWith('es') && (
+                            <li><b>🗂️ De qué habláis y momentos memorables</b><i className="iab-borroso" aria-hidden="true">los temas que más os ocupan y vuestras fechas clave</i></li>
                           )}
+                        </ul>
+                        <div className="iab-cta">
+                          <button className="unlock-ai-button" onClick={startAIAnalysis} disabled={isLoading}>
+                            {t('hero.ai_preview.unlock_button', getAiPackPricing())}
+                          </button>
+                          <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
                         </div>
                       </div>
                     ) : null}

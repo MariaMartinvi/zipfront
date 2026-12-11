@@ -1,20 +1,21 @@
-/* Arranque de los resultados ("Wrapped"): dato estrella enorme sobre el verde y lila de ChatSalsa. */
-.rw { position: relative; overflow: hidden; margin: 0 auto; max-width: 760px; padding: 40px 28px 30px; border-radius: 28px; color: #fff; text-align: left;
-  background: linear-gradient(160deg, #128C7E 0%, #128C7E 26%, #6a2bd8 58%, #8A2BE2 100%); box-shadow: 0 24px 50px -22px rgba(106,43,216,.65); }
-.rw::before { content: ''; position: absolute; right: -90px; top: -90px; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.1); }
-.rw p { margin: 0; color: #fff; position: relative; }
-.rw .rw-kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
-.rw .rw-numero { font-family: var(--font-family-base); font-weight: 800; font-size: clamp(3.4rem, 15vw, 6rem); line-height: .95; margin-top: 26px; letter-spacing: -.01em; }
-.rw .rw-numero-label { font-size: 1.15rem; margin-top: 4px; }
-.rw-chips { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; position: relative; }
-.rw-chips li { list-style: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.17); font-size: .92rem; color: #fff; }
-.rw-chips b { font-weight: 700; }
-.rw-activo { position: relative; display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 16px 18px; border-radius: 20px; background: #fff; }
-.rw-activo-icono { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #f4eeff; color: #8A2BE2; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.rw .rw-activo-titulo { font-size: 14px; color: #4b5259; }
-.rw .rw-activo-nombre { font-family: var(--font-family-base); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: #0e1318; }
-.rw .rw-activo-detalle { font-size: 14px; color: #4b5259; }
-@media (max-width: 600px) { .rw { border-radius: 22px; padding: 32px 20px 22px; } .rw-chips li { font-size: .95rem; padding: 7px 12px; } }
+/* Arranque de los resultados: tarjeta blanca y pequeña con los datos generales (Maria, 11-12-2026: fuera el lila
+   fuerte y el tamaño enorme; lo que destaca en la página son los perfiles). */
+.rw { margin: 0 auto; max-width: 760px; padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid #e6e8eb; color: #0e1318; text-align: left;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rw p { margin: 0; }
+.rw .rw-kicker { flex-basis: 100%; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6b7279; }
+.rw .rw-numero { font-family: var(--font-family-base); font-weight: 800; font-size: 1.9rem; line-height: 1.1; color: #0e1318; }
+.rw .rw-numero-label { font-size: .95rem; color: #4b5259; }
+.rw-chips { flex-basis: 100%; list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rw-chips li { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #f4f5f7; font-size: .82rem; color: #333a41; }
+.rw-chips li svg { color: #128C7E; flex: none; }
+.rw-chips b { font-weight: 700; color: #0e1318; }
+.rw-activo { flex-basis: 100%; display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #eef0f2; }
+.rw-activo > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.rw-activo-icono { flex: none; color: #128C7E; font-size: 14px; display: flex; align-items: center; }
+.rw .rw-activo-titulo, .rw .rw-activo-detalle { font-size: .85rem; color: #4b5259; }
+.rw .rw-activo-nombre { font-family: var(--font-family-base); font-weight: 700; font-size: .95rem; color: #0e1318; }
+@media (max-width: 600px) { .rw { padding: 14px; } .rw .rw-numero { font-size: 1.6rem; } }
 
 /* Índice fijo de los resultados */
 .ri { position: sticky; top: var(--ri-top, 65px); z-index: 20; display: flex; gap: 6px; justify-content: center; padding: 10px 12px; margin: 0 0 18px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #ebe5f7; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
