@@ -125,3 +125,7 @@
 [data-ri] .iab .unlock-section { margin: 10px 0 0 !important; padding: 10px 12px !important; }
 [data-ri] .iab .unlock-ai-button { min-width: 0 !important; width: 100%; max-width: 420px; margin: 0 !important; padding: 11px 16px !important; font-size: .95rem !important; white-space: normal; box-sizing: border-box; }
 [data-ri] .iab .unlock-note { margin: 6px 0 0 !important; font-size: .8rem !important; }
+/* Bloque único con el resto de apartados: título legible y una línea borrosa por apartado */
+[data-ri] .iab .iab-fila { margin: 0 0 10px; }
+[data-ri] .iab .iab-fila h4 { margin: 0 0 4px !important; }
+[data-ri] .iab .iab-fila .blurred-content { padding: 6px 12px !important; max-height: 2.4em; }

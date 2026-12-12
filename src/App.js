@@ -2144,23 +2144,26 @@ const tryDeleteFiles = async (operationId) => {
                               </div>
                             ));
                           })()}
-                          {[
+                          {/* El resto de apartados, juntos en un solo bloque (solo aquí, bloqueado; una vez pagado salen por separado) */}
+                          <div className="preview-section iab-bloque iab-resto">
+                            {[
                             [t('hero.ai_preview.alerts_section'), 'El análisis de señales de alerta revela ciertos patrones comunicativos que requieren atención: momentos de tensión, desequilibrios en quién cede y quién insiste, y temas que se evitan una y otra vez. Se explica cuándo aparecen, con qué frecuencia y qué efecto tienen en la relación.'],
                             [t('hero.ai_preview.evaluation_section'), 'Puntuación general de la relación sobre diez, con su justificación detallada: el equilibrio en la participación, el tono emocional que predomina, la reciprocidad en las conversaciones y la dinámica que mejor os describe, sea de cooperación, de apoyo mutuo o de tensión.'],
                             [t('hero.ai_preview.recommendations_section'), 'Estrategias concretas para mejorar vuestra comunicación y acciones prácticas para fortalecer el vínculo, pensadas a partir de lo que se ha visto en vuestro chat y con ejemplos de cómo aplicarlas en el día a día para que la relación gane en armonía.'],
                             ...((i18n.language || 'es').startsWith('es') ? [['🗂️ De qué habláis y vuestros momentos memorables', 'Los cuatro o cinco temas que vuelven una y otra vez a la conversación y quién suele sacar cada uno, y los momentos importantes de vuestra historia con su fecha: celebraciones, noticias, planes y conversaciones que marcaron algo.']] : []),
                           ].map(([titulo, texto], index) => (
-                            <div key={`s${index}`} className="preview-section iab-bloque">
-                              <h4>{titulo}</h4>
-                              <div className="blurred-content"><p>{texto}</p></div>
-                              <div className="unlock-section">
-                                <button className="unlock-ai-button" onClick={startAIAnalysis} disabled={isLoading}>
-                                  {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                                </button>
-                                <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
+                              <div key={`s${index}`} className="iab-fila">
+                                <h4>{titulo}</h4>
+                                <div className="blurred-content"><p>{texto}</p></div>
                               </div>
+                            ))}
+                            <div className="unlock-section">
+                              <button className="unlock-ai-button" onClick={startAIAnalysis} disabled={isLoading}>
+                                {t('hero.ai_preview.unlock_button', getAiPackPricing())}
+                              </button>
+                              <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
                             </div>
-                          ))}
+                          </div>
                         </div>
                       </div>
                     ) : null}
