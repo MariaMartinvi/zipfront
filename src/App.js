@@ -2125,7 +2125,10 @@ const tryDeleteFiles = async (operationId) => {
                             else if (window.lastAnalysisTopData?.usuarios) usuarios = window.lastAnalysisTopData.usuarios;
                             if (!Array.isArray(usuarios)) usuarios = [];
                             const colores = ['green-avatar', 'orange-avatar', 'purple-avatar', 'blue-avatar'];
-                            return usuarios.slice(0, 4).map((usuario, index) => (
+                            // Solo dos participantes, para no alargar; si hay más, se dice que el análisis los incluye a todos
+                            const resto = usuarios.slice(2);
+                            return (<>
+                              {usuarios.slice(0, 2).map((usuario, index) => (
                               <div key={index} className="preview-section iab-bloque" title={t('hero.ai_preview.tooltips.personality')}>
                                 <div className="iab-cabecera">
                                   <div className={`avatar ${colores[index % colores.length]}`}>{String(usuario).charAt(0).toUpperCase()}</div>
@@ -2142,7 +2145,15 @@ const tryDeleteFiles = async (operationId) => {
                                   </button>
                                 </div>
                               </div>
-                            ));
+                              ))}
+                              {resto.length > 0 && (
+                                <p className="iab-mas">
+                                  <b>{t('hero.ai_preview.more_participants', '+ {{n}} más', { n: resto.length })}</b>{' '}
+                                  {t('hero.ai_preview.more_participants_note', 'El análisis incluye a todos los participantes:')}{' '}
+                                  {resto.slice(0, 8).join(', ')}{resto.length > 8 ? '…' : ''}
+                                </p>
+                              )}
+                            </>);
                           })()}
                           {/* El resto de apartados, juntos en un solo bloque (solo aquí, bloqueado; una vez pagado salen por separado) */}
                           <div className="preview-section iab-bloque iab-resto">

@@ -129,3 +129,5 @@
 [data-ri] .iab .iab-fila { margin: 0 0 10px; }
 [data-ri] .iab .iab-fila h4 { margin: 0 0 4px !important; }
 [data-ri] .iab .iab-fila .blurred-content { padding: 6px 12px !important; max-height: 2.4em; }
+[data-ri] .iab .iab-mas { margin: 0 0 12px !important; padding: 10px 14px; border: 1px dashed #cdb4f3; border-radius: 12px; background: #faf7ff; font-size: .9rem !important; line-height: 1.45 !important; color: var(--gris) !important; text-align: left !important; }
+[data-ri] .iab .iab-mas b { color: var(--lila-osc); }
