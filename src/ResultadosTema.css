@@ -98,24 +98,6 @@
 [data-ri] .pk-tarjeta small { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: #f4eeff; color: var(--lila-osc); font-size: .78rem; font-weight: 600; }
 [data-ri] .chat-analysis-container .pk-tarjeta p { margin: 8px 0 0 !important; font-size: .92rem !important; line-height: 1.5 !important; color: var(--gris) !important; text-align: left !important; }
 
-/* Vista previa bloqueada del análisis IA, versión corta (Maria, 11-12-2026): antes ocupaba varias pantallas */
-[data-ri] .iab { width: 100%; max-width: min(760px, 100%); min-width: 0; overflow: hidden; box-sizing: border-box; margin: 0; padding: 16px; background: #fff; border: 1px solid var(--linea); border-radius: 16px; text-align: left; }
-[data-ri] .iab .iab-titulo { margin: 0 0 12px !important; padding: 0 !important; background: none !important; font-size: 1.05rem !important; font-weight: 700 !important; color: var(--tinta) !important; text-align: left !important; }
-[data-ri] .iab-personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 8px; }
-[data-ri] .iab-persona { min-width: 0; overflow: hidden; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; }
-[data-ri] .iab-persona .avatar { flex: none; width: 2rem; height: 2rem; font-size: .9rem; }
-[data-ri] .iab-persona-txt { min-width: 0; }
-[data-ri] .iab-persona-txt b { display: block; font-size: .95rem; color: var(--tinta); margin-bottom: 2px; }
-[data-ri] .iab-persona-txt p { margin: 0 !important; font-size: .82rem !important; line-height: 1.45 !important; color: var(--gris) !important; text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-[data-ri] .iab-persona-txt p span { font-weight: 600; }
-[data-ri] .iab-borroso { font-style: normal; filter: blur(4.5px); user-select: none; pointer-events: none; color: #333a41; }
-[data-ri] .iab-lista { list-style: none; margin: 10px 0 0; padding: 0; }
-[data-ri] .iab-lista li { list-style: none; display: block; max-width: 100%; padding: 7px 0; border-top: 1px solid #f0ecf8; font-size: .85rem; line-height: 1.4; white-space: nowrap; overflow: hidden; }
-[data-ri] .iab-lista li b { font-weight: 600; color: var(--tinta); margin-right: 8px; }
-[data-ri] .iab-cta { margin-top: 12px; text-align: center; }
-[data-ri] .iab-cta .unlock-ai-button { min-width: 0; width: 100%; max-width: 420px; margin: 0 0 6px; padding: 13px 18px; font-size: 1rem; white-space: normal; box-sizing: border-box; }
-[data-ri] .iab-cta .unlock-note { font-size: .8rem; }
-
 /* Detalle del perfil elegido, en el móvil: más bajo (los dos datos en una fila) para llegar antes a las tarjetas */
 @media (max-width: 600px) {
   [data-ri] .profile-detail-container { padding: 14px !important; }
@@ -128,3 +110,18 @@
 }
 /* La sección es un hijo flex de App-main: sin esto, las líneas sin salto de .iab la ensanchan más que la pantalla */
 [data-ri].chat-analysis-section { width: 100%; min-width: 0; box-sizing: border-box; }
+/* Vista previa bloqueada del análisis IA (Maria, 12-12-2026): el aspecto de antes (cajas con texto borroso y zona de
+   desbloqueo), pero cada bloque con pocas líneas. Un bloque debajo de otro, cada uno con su botón de pagar. */
+[data-ri] .iab { width: 100%; max-width: min(760px, 100%); box-sizing: border-box; padding: 16px !important; margin: 0 !important; }
+[data-ri] .iab .locked-preview > h3 { margin: 0 0 12px !important; font-size: 1.15rem !important; }
+[data-ri] .iab .iab-bloque { margin: 0 0 12px !important; padding: 14px 16px !important; text-align: left; }
+[data-ri] .iab .iab-bloque:last-child { margin-bottom: 0 !important; }
+[data-ri] .iab .iab-bloque h4 { margin: 0 0 8px !important; padding: 0 !important; font-size: 1rem !important; text-align: left !important; }
+[data-ri] .iab .iab-cabecera { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+[data-ri] .iab .iab-cabecera h4 { margin: 0 !important; }
+[data-ri] .iab .iab-cabecera .avatar { flex: none; width: 2rem; height: 2rem; font-size: .9rem; }
+[data-ri] .iab .blurred-content { margin: 0 !important; padding: 10px 12px !important; min-height: 0 !important; max-height: 5.4em; overflow: hidden; }
+[data-ri] .iab .blurred-content p { margin: 0 0 2px !important; font-size: .9rem !important; line-height: 1.5 !important; text-align: left !important; }
+[data-ri] .iab .unlock-section { margin: 10px 0 0 !important; padding: 10px 12px !important; }
+[data-ri] .iab .unlock-ai-button { min-width: 0 !important; width: 100%; max-width: 420px; margin: 0 !important; padding: 11px 16px !important; font-size: .95rem !important; white-space: normal; box-sizing: border-box; }
+[data-ri] .iab .unlock-note { margin: 6px 0 0 !important; font-size: .8rem !important; }

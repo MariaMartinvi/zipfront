@@ -2112,10 +2112,11 @@ const tryDeleteFiles = async (operationId) => {
                       />
                       </Suspense>
                     ) : chatData && userCredits && !userCredits.canUse ? (
-                      // Vista previa bloqueada, corta (Maria, 11-12-2026): una línea borrosa por apartado y un solo botón
-                      <div className="iab" ref={aiLockedRef}>
-                        <h3 className="iab-titulo">{t('hero.ai_preview.title')}</h3>
-                        <div className="iab-personas">
+                      // Vista previa bloqueada (Maria, 12-12-2026): como la de antes (cajas con texto borroso y su zona de
+                      // desbloqueo), pero cada bloque con pocas líneas; un bloque debajo de otro y botón de pagar en todos
+                      <div className="ai-analysis-locked iab" ref={aiLockedRef}>
+                        <div className="locked-preview">
+                          <h3>{t('hero.ai_preview.title')}</h3>
                           {(() => {
                             // Nombres reales del chat: el mapeo de la anonimización o, si no, los de las estadísticas
                             let usuarios = [];
@@ -2125,31 +2126,41 @@ const tryDeleteFiles = async (operationId) => {
                             if (!Array.isArray(usuarios)) usuarios = [];
                             const colores = ['green-avatar', 'orange-avatar', 'purple-avatar', 'blue-avatar'];
                             return usuarios.slice(0, 4).map((usuario, index) => (
-                              <div key={index} className="iab-persona">
-                                <div className={`avatar ${colores[index % colores.length]}`}>{String(usuario).charAt(0).toUpperCase()}</div>
-                                <div className="iab-persona-txt">
-                                  <b>{usuario}</b>
-                                  <p><span>{t('hero.ai_preview.main_trait')}</span> <i className="iab-borroso" aria-hidden="true">perfil comunicativo complejo</i></p>
-                                  <p><span>{t('hero.ai_preview.strength')}</span> <i className="iab-borroso" aria-hidden="true">aporta calma al grupo</i></p>
-                                  <p><span>{t('hero.ai_preview.improvement_area')}</span> <i className="iab-borroso" aria-hidden="true">le cuesta pedir ayuda</i></p>
+                              <div key={index} className="preview-section iab-bloque" title={t('hero.ai_preview.tooltips.personality')}>
+                                <div className="iab-cabecera">
+                                  <div className={`avatar ${colores[index % colores.length]}`}>{String(usuario).charAt(0).toUpperCase()}</div>
+                                  <h4><strong>{usuario}</strong></h4>
+                                </div>
+                                <div className="blurred-content">
+                                  <p><strong>{t('hero.ai_preview.main_trait')}</strong> El análisis de personalidad revela un perfil comunicativo complejo, con patrones de interacción que se repiten a lo largo de toda la conversación y que definen su papel.</p>
+                                  <p><strong>{t('hero.ai_preview.strength')}</strong> Las fortalezas identificadas destacan por su efecto positivo en la conversación y por cómo contribuye cuando interviene.</p>
+                                  <p><strong>{t('hero.ai_preview.improvement_area')}</strong> Hay un aspecto concreto donde un pequeño ajuste mejoraría mucho la calidad de sus conversaciones.</p>
+                                </div>
+                                <div className="unlock-section">
+                                  <button className="unlock-ai-button" onClick={startAIAnalysis} disabled={isLoading}>
+                                    🔓 {t('hero.ai_preview.view_analysis_of', { name: usuario, ...getAiPackPricing() })}
+                                  </button>
                                 </div>
                               </div>
                             ));
                           })()}
-                        </div>
-                        <ul className="iab-lista">
-                          <li><b>{t('hero.ai_preview.alerts_section')}</b><i className="iab-borroso" aria-hidden="true">patrones que requieren atención en vuestra forma de hablar</i></li>
-                          <li><b>{t('hero.ai_preview.evaluation_section')}</b><i className="iab-borroso" aria-hidden="true">nota sobre diez y por qué merece esa puntuación</i></li>
-                          <li><b>{t('hero.ai_preview.recommendations_section')}</b><i className="iab-borroso" aria-hidden="true">consejos concretos para mejorar la comunicación</i></li>
-                          {(i18n.language || 'es').startsWith('es') && (
-                            <li><b>🗂️ De qué habláis y momentos memorables</b><i className="iab-borroso" aria-hidden="true">los temas que más os ocupan y vuestras fechas clave</i></li>
-                          )}
-                        </ul>
-                        <div className="iab-cta">
-                          <button className="unlock-ai-button" onClick={startAIAnalysis} disabled={isLoading}>
-                            {t('hero.ai_preview.unlock_button', getAiPackPricing())}
-                          </button>
-                          <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
+                          {[
+                            [t('hero.ai_preview.alerts_section'), 'El análisis de señales de alerta revela ciertos patrones comunicativos que requieren atención: momentos de tensión, desequilibrios en quién cede y quién insiste, y temas que se evitan una y otra vez. Se explica cuándo aparecen, con qué frecuencia y qué efecto tienen en la relación.'],
+                            [t('hero.ai_preview.evaluation_section'), 'Puntuación general de la relación sobre diez, con su justificación detallada: el equilibrio en la participación, el tono emocional que predomina, la reciprocidad en las conversaciones y la dinámica que mejor os describe, sea de cooperación, de apoyo mutuo o de tensión.'],
+                            [t('hero.ai_preview.recommendations_section'), 'Estrategias concretas para mejorar vuestra comunicación y acciones prácticas para fortalecer el vínculo, pensadas a partir de lo que se ha visto en vuestro chat y con ejemplos de cómo aplicarlas en el día a día para que la relación gane en armonía.'],
+                            ...((i18n.language || 'es').startsWith('es') ? [['🗂️ De qué habláis y vuestros momentos memorables', 'Los cuatro o cinco temas que vuelven una y otra vez a la conversación y quién suele sacar cada uno, y los momentos importantes de vuestra historia con su fecha: celebraciones, noticias, planes y conversaciones que marcaron algo.']] : []),
+                          ].map(([titulo, texto], index) => (
+                            <div key={`s${index}`} className="preview-section iab-bloque">
+                              <h4>{titulo}</h4>
+                              <div className="blurred-content"><p>{texto}</p></div>
+                              <div className="unlock-section">
+                                <button className="unlock-ai-button" onClick={startAIAnalysis} disabled={isLoading}>
+                                  {t('hero.ai_preview.unlock_button', getAiPackPricing())}
+                                </button>
+                                <p className="unlock-note">{t('hero.ai_preview.unlock_note', getAiPackPricing())}</p>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ) : null}
