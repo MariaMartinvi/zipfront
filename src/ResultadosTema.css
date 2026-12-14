@@ -10,7 +10,11 @@
 [data-ri] .analysis-module, [data-ri] .modern-analysis-container, [data-ri] .modern-analysis-top-container,
 [data-ri] .analysis-top-section, [data-ri] .charts-section, [data-ri] .trends-section, [data-ri] .chat-analysis-container {
   background: none !important; border: 0 !important; box-shadow: none !important; }
-[data-ri].additional-analysis, [data-ri].chat-analysis-section, [data-ri].statistical-analysis-section { max-width: 1040px; margin: 56px auto 0 !important; padding: 0 16px !important; }
+[data-ri].additional-analysis, [data-ri].chat-analysis-section, [data-ri].statistical-analysis-section { max-width: 1040px; margin: 28px auto 0 !important; padding: 0 16px !important; }
+/* Compacto (Maria, 14-12-2026): fuera los rellenos verticales heredados (15 + 30 + 40 + 100 px) que dejaban huecos enormes entre bloques */
+[data-ri].analysis-container { margin-bottom: 0 !important; padding-top: 16px !important; }
+[data-ri] .analysis-module { padding-top: 0 !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+[data-ri] .analysis-top-section, [data-ri] .charts-section, [data-ri] .trends-section { padding-top: 0 !important; padding-bottom: 0 !important; }
 [data-ri] .analysis-top-container, [data-ri] .charts-container, [data-ri] .trends-container { max-width: none !important; padding: 0 !important; }
 
 /* Cabeceras de sección: etiqueta lila pequeña, título en serif grande, todo a la izquierda */
@@ -30,7 +34,7 @@
 [data-ri] .analysis-badge, [data-ri] .charts-badge, [data-ri] .trends-badge { display: block !important; text-align: left !important; background: none !important; padding: 0 !important; margin: 0 0 6px !important;
   font-size: 12px !important; font-weight: 600 !important; letter-spacing: .16em !important; text-transform: uppercase !important; color: var(--lila) !important; }
 [data-ri] .analysis-description, [data-ri] .charts-description, [data-ri] .trends-description { text-align: left !important; max-width: 620px !important; margin: 0 0 26px !important; color: var(--gris) !important; font-size: 1rem !important; line-height: 1.55 !important; }
-[data-ri] .trends-section { margin-top: 56px !important; }
+[data-ri] .trends-section { margin-top: 28px !important; }
 
 /* Tarjetas */
 [data-ri] .profile-card, [data-ri] .chart-card, [data-ri] .trend-card, [data-ri] .psychology-item, [data-ri] .subsection-item, [data-ri] .profile-detail-container {
@@ -77,7 +81,7 @@
 [data-ri] .chart-card h3, [data-ri] .trend-card h3, [data-ri] .chart-title, [data-ri] .trend-title { font-family: var(--serif) !important; font-weight: 700 !important; font-size: 1.2rem !important; color: var(--tinta) !important; text-align: left !important; }
 
 @media (max-width: 600px) {
-  [data-ri].additional-analysis, [data-ri].chat-analysis-section, [data-ri].statistical-analysis-section { margin-top: 40px !important; padding: 0 12px !important; }
+  [data-ri].additional-analysis, [data-ri].chat-analysis-section, [data-ri].statistical-analysis-section { margin-top: 24px !important; padding: 0 12px !important; }
   [data-ri] .psychology-item, [data-ri] .subsection-item { padding: 18px 16px !important; }
 }
 

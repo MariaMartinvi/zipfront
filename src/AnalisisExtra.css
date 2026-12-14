@@ -1,5 +1,5 @@
 /* Estadísticas nuevas de los resultados (días intensos, récords, equilibrio…), con el estilo de ResultadosTema.css */
-.ax { max-width: 1040px; margin: 56px auto 0; padding: 0 16px; text-align: left; }
+.ax { max-width: 1040px; margin: 28px auto 0; padding: 0 16px; text-align: left; }
 .ax-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .ax-tarjeta { background: #fff; border: 1px solid #ebe5f7; border-radius: 20px; padding: 24px; box-shadow: 0 14px 30px -22px rgba(106,43,216,.45); min-width: 0; }
 .ax-ancha { grid-column: 1 / -1; }
