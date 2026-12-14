@@ -8,6 +8,7 @@ import { parseDateTime } from './dateUtils.js';
 import { useAuth } from './AuthContext';
 import { FaCrown, FaRegClock, FaRegCalendarAlt, FaRegCommentDots, FaRegFlag, FaRegUser } from 'react-icons/fa';
 import './ResumenWrapped.css';
+import { textoDato } from './utils/ganchoPareja';
 
 // Reutilizar la misma función analizarChat del componente original
 const analizarChat = (contenido, formatoForzado = null) => {
@@ -226,7 +227,7 @@ const formatearFecha = (fecha, t) => {
 
 const AnalisisResumenGeneral = ({ operationId, chatData, pareja }) => {
   const { user, isAuthLoading } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [datos, setDatos] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -374,9 +375,10 @@ const AnalisisResumenGeneral = ({ operationId, chatData, pareja }) => {
         <li><FaRegClock aria-hidden="true" />{t('app.primer_chat.most_active_hour')}: <b>{resumen.hora_mas_activa.hora ? `${resumen.hora_mas_activa.hora}:00` : '00:00'}</b></li>
         <li><FaRegCalendarAlt aria-hidden="true" />{t('app.primer_chat.most_active_day')}: <b>{diaTraducido ? t(`weekdays.${diaTraducido}`) : dia}</b></li>
         <li><FaRegFlag aria-hidden="true" />{t('app.primer_chat.date_start')}: <b>{formatearFecha(primer_mensaje.fecha, t)}</b></li>
-        {(pareja || []).map((d) => (
-          <li key={d.antes}><FaRegUser aria-hidden="true" />{d.antes} <b>{d.valor}</b>{d.despues && ` ${d.despues}`}</li>
-        ))}
+        {(pareja || []).map((d) => {
+          const x = textoDato(d, t, i18n.language);
+          return <li key={d.clave + d.nombre}><FaRegUser aria-hidden="true" />{x.antes}<b>{x.valor}</b>{x.despues}</li>;
+        })}
       </ul>
       <div className="rw-activo">
         <span className="rw-activo-icono"><FaCrown aria-hidden="true" /></span>

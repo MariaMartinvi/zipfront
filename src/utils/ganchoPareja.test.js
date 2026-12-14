@@ -1,4 +1,7 @@
-import { datosPareja } from './ganchoPareja';
+import { datosPareja, textoDato } from './ganchoPareja';
+
+const locale = (l) => JSON.parse(require('fs').readFileSync(require('path').join(__dirname, `../../public/locales/${l}/translation.json`), 'utf8')).resumen_pareja;
+const tDe = (l) => (k, v = {}) => locale(l)[k.split('.')[1]].replace(/{{(\w+)}}/g, (_, x) => v[x]);
 
 const msg = (dia, hhmm, autor) => ({ fecha: new Date(`${dia}T${hhmm}:00`), dia, autor, tipo: 'text', texto: 'hola' });
 
@@ -12,7 +15,7 @@ function pareja() {
   return ms;
 }
 
-const frases = (ms) => datosPareja(ms).map((d) => `${d.antes} ${d.valor} ${d.despues}`.trim());
+const frases = (ms, l = 'es') => datosPareja(ms).map((d) => { const x = textoDato(d, tDe(l), l); return `${x.antes}${x.valor}${x.despues}`; });
 
 test('quién escribe más, quién empieza y cuánto tarda cada uno', () => {
   expect(frases(pareja())).toEqual([
@@ -36,4 +39,11 @@ test('grupos y chats cortos: nada', () => {
   const grupo = pareja().concat(pareja().map((m) => ({ ...m, autor: 'Eva' })));
   expect(datosPareja(grupo)).toBeNull();
   expect(datosPareja(pareja().slice(0, 10))).toBeNull();
+});
+
+test('los datos salen en los seis idiomas', () => {
+  expect(frases(pareja(), 'en')).toEqual(['Lucía writes 67% of the messages', 'Lucía starts 100% of the conversations', 'Lucía replies in 1 min', 'Marcos replies in 5 min']);
+  ['es', 'en', 'fr', 'de', 'it', 'pt'].forEach((l) => frases(pareja(), l).forEach((f) => { expect(f).not.toMatch(/undefined|{{|\u0000/); }));
+  expect(textoDato({ clave: 'contesta', nombre: 'Eva', min: 0.4 }, tDe('de'), 'de').valor).toBe('unter 1 Min.');
+  expect(textoDato({ clave: 'contesta', nombre: 'Eva', min: 90 }, tDe('es'), 'es').valor).toBe('1,5 h');
 });

@@ -2054,7 +2054,7 @@ const tryDeleteFiles = async (operationId) => {
                     {/* Mostrar el resumen general inmediatamente cuando chatData esté disponible */}
                     {chatData ? (
                       <div className="analysis-module">
-                        <AnalisisResumenGeneral chatData={chatData} pareja={(i18n.language || 'es').startsWith('es') ? pareja : null} />
+                        <AnalisisResumenGeneral chatData={chatData} pareja={pareja} />
                       </div>
                     ) : (
                       <div className="empty-placeholder-container">

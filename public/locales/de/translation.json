@@ -1770,6 +1770,15 @@
     "ai_cta": "KI-Paket ansehen",
     "final_title": "Finde heraus, was deine Gruppe verbirgt"
   },
+  "resumen_pareja": {
+    "escribe": "{{nombre}} schreibt {{valor}} der Nachrichten",
+    "empieza": "{{nombre}} beginnt {{valor}} der Gespräche",
+    "contesta": "{{nombre}} antwortet in {{valor}}",
+    "pct": "{{n}} %",
+    "menos_1min": "unter 1 Min.",
+    "min": "{{n}} Min.",
+    "h": "{{n}} Std."
+  },
   "unlock_bar": {
     "title": "🧠 KI-Persönlichkeitsanalyse",
     "subtitle": "Wer führt, wer schweigt und was der Chat über jeden verrät",

@@ -1621,6 +1621,15 @@
     "ai_cta": "Voir le Pack IA",
     "final_title": "Découvrez ce que cache votre groupe"
   },
+  "resumen_pareja": {
+    "escribe": "{{nombre}} écrit {{valor}} des messages",
+    "empieza": "{{nombre}} lance {{valor}} des conversations",
+    "contesta": "{{nombre}} répond en {{valor}}",
+    "pct": "{{n}} %",
+    "menos_1min": "moins d’1 min",
+    "min": "{{n}} min",
+    "h": "{{n}} h"
+  },
   "unlock_bar": {
     "title": "🧠 Analyse psychologique par IA",
     "subtitle": "Qui mène, qui se tait et ce que le chat dit de chacun",

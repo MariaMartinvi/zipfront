@@ -1871,6 +1871,15 @@
     "ai_cta": "Ver Pack IA",
     "final_title": "Descubre lo que esconde tu grupo"
   },
+  "resumen_pareja": {
+    "escribe": "{{nombre}} escribe el {{valor}} de los mensajes",
+    "empieza": "{{nombre}} empieza el {{valor}} de las conversaciones",
+    "contesta": "{{nombre}} contesta en {{valor}}",
+    "pct": "{{n}} %",
+    "menos_1min": "menos de 1 min",
+    "min": "{{n}} min",
+    "h": "{{n}} h"
+  },
   "unlock_bar": {
     "title": "🧠 Análisis psicológico con IA",
     "subtitle": "Quién manda, quién calla y qué dice el chat de cada uno",
