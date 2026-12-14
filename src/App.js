@@ -2052,6 +2052,17 @@ const tryDeleteFiles = async (operationId) => {
                   <div className="analysis-container" ref={analysisRef} data-ri="resumen">
                     {!chatData && <h2 className="analysis-special-title">{t('app.analysis.statistical')}</h2>}
                     
+                    {/* Frase resumen de la pareja: lo primero del resumen, sin botón de pago */}
+                    {chatData && userCredits && !userCredits.canUse && !chatGptResponse && !isFetchingMistral && (
+                      <div className="ai-teaser">
+                        {gancho && (i18n.language || 'es').startsWith('es') ? (
+                          <span>🧠 {gancho} ¿Qué dice esto de vosotros? El análisis IA os lo explica: cómo es cada uno en la relación, las señales de alerta y la nota de vuestra relación.</span>
+                        ) : (
+                          <span>🧠 {t('unlock_bar.teaser', 'Con el análisis IA: la personalidad de cada uno, las señales de alerta y la nota de vuestra relación.')}</span>
+                        )}
+                      </div>
+                    )}
+
                     {/* RESUMEN GENERAL - Primera parte del análisis */}
                     {/* Mostrar el resumen general inmediatamente cuando chatData esté disponible */}
                     {chatData ? (
@@ -2064,18 +2075,6 @@ const tryDeleteFiles = async (operationId) => {
                         <p>{progressMessage || (isLoading ? t('app.progress.processing') : t('app.progress.generating'))}</p>
                       </div>
                     )}
-                  </div>
-                )}
-
-                {/* Gancho discreto tras el resumen: lo gratis primero, el candado después */}
-                {chatData && userCredits && !userCredits.canUse && !chatGptResponse && !isFetchingMistral && (
-                  <div className="ai-teaser" onClick={() => aiLockedRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} role="button" tabIndex={0}>
-                    {gancho && (i18n.language || 'es').startsWith('es') ? (
-                      <span>🧠 {gancho} ¿Qué dice esto de vosotros? El análisis IA os lo explica: cómo es cada uno en la relación, las señales de alerta y la nota de vuestra relación.</span>
-                    ) : (
-                      <span>🧠 {t('unlock_bar.teaser', 'Con el análisis IA: la personalidad de cada uno, las señales de alerta y la nota de vuestra relación.')}</span>
-                    )}
-                    <b>{t('unlock_bar.unlock', 'Desbloquear · {{price}}', { price: getAiPackPricing().price })} ↓</b>
                   </div>
                 )}
 
