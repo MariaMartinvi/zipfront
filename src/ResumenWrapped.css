@@ -17,14 +17,8 @@
 .rw .rw-activo-nombre { font-family: var(--font-family-base); font-weight: 700; font-size: .95rem; color: #0e1318; }
 @media (max-width: 600px) { .rw { padding: 14px; } .rw .rw-numero { font-size: 1.6rem; } }
 
-/* Índice fijo de los resultados */
-.ri { position: sticky; top: var(--ri-top, 65px); z-index: 20; display: flex; gap: 6px; justify-content: center; padding: 10px 12px; margin: 0 0 18px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #ebe5f7; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
-.ri::-webkit-scrollbar { display: none; }
-.ri .ri-btn { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; font-size: 13.5px !important; color: #4b5259; }
-.ri .ri-btn.on { background: #8A2BE2; color: #fff; }
-.ri .ri-btn:focus-visible { outline: 2px solid #8A2BE2; outline-offset: 2px; }
-@media (max-width: 600px) { .ri { justify-content: flex-start; } }
-[data-ri] { scroll-margin-top: 140px; }
+/* Al saltar a una sección, que no quede tapada por la cabecera fija */
+[data-ri] { scroll-margin-top: 80px; }
 
 /* Frase resumen de la pareja, lo primero del resumen: misma anchura que el resumen, texto a la izquierda, sin botón. */
 .ai-teaser { box-sizing: border-box; width: calc(100% - 32px); max-width: 760px; margin: 12px auto; padding: 14px 18px; border: 1px solid #e6e8eb; border-radius: 16px; background: #fff;

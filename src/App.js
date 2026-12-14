@@ -56,7 +56,6 @@ const LibroPedido = lazy(() => import('./libro/LibroPedido'));
 const CuadroLanding = lazy(() => import('./cuadro/CuadroLanding'));
 const CuadroCrear = lazy(() => import('./cuadro/CuadroCrear'));
 const CuadroCard = lazy(() => import('./cuadro/CuadroCard'));
-const ResultadosIndice = lazy(() => import('./ResultadosIndice'));
 const AnalisisExtra = lazy(() => import('./AnalisisExtra'));
 const ComparativaChats = lazy(() => import('./ComparativaChats'));
 
@@ -2047,7 +2046,6 @@ const tryDeleteFiles = async (operationId) => {
                 )}
 
                 {/* ANÁLISIS ESTADÍSTICO - Primera parte */}
-                {operationId && user && chatData && <Suspense fallback={null}><ResultadosIndice /></Suspense>}
                 {operationId && user && (
                   <div className="analysis-container" ref={analysisRef} data-ri="resumen">
                     {!chatData && <h2 className="analysis-special-title">{t('app.analysis.statistical')}</h2>}
