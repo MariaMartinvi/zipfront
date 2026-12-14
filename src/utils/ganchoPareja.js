@@ -1,22 +1,24 @@
-// Aviso de pago para parejas: en vez del texto genérico, un adelanto con datos reales y gratis de su chat
-// («Lucía escribe el 62 % de los mensajes y empieza el 70 % de las conversaciones…»). Solo castellano.
+// Datos de pareja para el resumen general: quién escribe más, quién empieza y cuánto tarda cada uno en contestar.
+// Datos reales y gratis del chat. Solo castellano.
 import { equilibrio } from './analisisExtra';
 
 const duracion = (min) => (min < 1 ? 'menos de 1 min' : min < 60 ? `${Math.round(min)} min` : `${(min / 60).toFixed(1).replace('.', ',')} h`);
 
-/** Frase con datos de la pareja, o null si el chat no es de exactamente dos personas o es muy corto. */
-export function ganchoPareja(mensajes) {
+/** Datos de la pareja ({ antes, valor, despues }), o null si el chat no es de exactamente dos personas o es muy corto. */
+export function datosPareja(mensajes) {
   const validos = mensajes.filter((m) => m.autor && m.tipo !== 'system' && m.fecha);
   if (validos.length < 20) return null;
   const eq = equilibrio(validos);
   if (eq.length !== 2) return null;
   const [a, b] = eq; // a es quien más escribe
   const inicia = a.pctInicia >= b.pctInicia ? a : b;
-  let frase = `${a.nombre} escribe el ${a.pctMensajes} % de los mensajes`;
-  frase += inicia === a ? ` y empieza el ${a.pctInicia} % de las conversaciones` : `; ${b.nombre} empieza el ${b.pctInicia} % de las conversaciones`;
+  const datos = [
+    { antes: `${a.nombre} escribe el`, valor: `${a.pctMensajes} %`, despues: 'de los mensajes' },
+    { antes: `${inicia.nombre} empieza el`, valor: `${inicia.pctInicia} %`, despues: 'de las conversaciones' },
+  ];
   if (a.respuestaMin != null && b.respuestaMin != null) {
-    const [rapido, lento] = a.respuestaMin <= b.respuestaMin ? [a, b] : [b, a];
-    frase += `; ${rapido.nombre} contesta en ${duracion(rapido.respuestaMin)} y ${lento.nombre} en ${duracion(lento.respuestaMin)}`;
+    const orden = a.respuestaMin <= b.respuestaMin ? [a, b] : [b, a]; // primero quien contesta antes
+    orden.forEach((x) => datos.push({ antes: `${x.nombre} contesta en`, valor: duracion(x.respuestaMin), despues: '' }));
   }
-  return `${frase}.`;
+  return datos;
 }

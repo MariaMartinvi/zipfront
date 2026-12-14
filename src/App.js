@@ -36,7 +36,7 @@ import UploadDone from './UploadDone';
 import BlogFrame from './BlogFrame';
 import { getAiPackPricing } from './utils/pricing';
 import { parseChat } from './libro/parser';
-import { ganchoPareja } from './utils/ganchoPareja';
+import { datosPareja } from './utils/ganchoPareja';
 import { trackEvent } from './utils/analytics';
 import { useTrackOnceVisible } from './utils/useTrackOnceVisible';
 import UploadBox from './UploadBox';
@@ -124,7 +124,7 @@ function AppContent() {
   // Nuevo estado para los datos extraídos del chat
   const [chatData, setChatData] = useState(null);
   // Aviso de pago en parejas: un adelanto con datos reales y gratis de su chat (solo castellano)
-  const gancho = useMemo(() => { try { return chatData ? ganchoPareja(parseChat(chatData)) : null; } catch (e) { return null; } }, [chatData]);
+  const pareja = useMemo(() => { try { return chatData ? datosPareja(parseChat(chatData)) : null; } catch (e) { return null; } }, [chatData]);
   // Estado para controlar si mostrar el botón de ver análisis
   const [showViewAnalysisButton, setShowViewAnalysisButton] = useState(false);
   // Estado para mensajes de progreso
@@ -2050,22 +2050,11 @@ const tryDeleteFiles = async (operationId) => {
                   <div className="analysis-container" ref={analysisRef} data-ri="resumen">
                     {!chatData && <h2 className="analysis-special-title">{t('app.analysis.statistical')}</h2>}
                     
-                    {/* Frase resumen de la pareja: lo primero del resumen, sin botón de pago */}
-                    {chatData && userCredits && !userCredits.canUse && !chatGptResponse && !isFetchingMistral && (
-                      <div className="ai-teaser">
-                        {gancho && (i18n.language || 'es').startsWith('es') ? (
-                          <span>🧠 {gancho} ¿Qué dice esto de vosotros? El análisis IA os lo explica: cómo es cada uno en la relación, las señales de alerta y la nota de vuestra relación.</span>
-                        ) : (
-                          <span>🧠 {t('unlock_bar.teaser', 'Con el análisis IA: la personalidad de cada uno, las señales de alerta y la nota de vuestra relación.')}</span>
-                        )}
-                      </div>
-                    )}
-
                     {/* RESUMEN GENERAL - Primera parte del análisis */}
                     {/* Mostrar el resumen general inmediatamente cuando chatData esté disponible */}
                     {chatData ? (
                       <div className="analysis-module">
-                        <AnalisisResumenGeneral chatData={chatData} />
+                        <AnalisisResumenGeneral chatData={chatData} pareja={(i18n.language || 'es').startsWith('es') ? pareja : null} />
                       </div>
                     ) : (
                       <div className="empty-placeholder-container">
